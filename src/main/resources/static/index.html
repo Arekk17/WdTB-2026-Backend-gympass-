@@ -57,6 +57,7 @@
     <ul>
       <li><b>LAB 01:</b> nazwa projektu GymPass, konta zespołu, wizytówka projektu</li>
       <li><b>LAB 02:</b> encje i tabele <code>pass_type</code> (karnety, enum <code>PassKind</code>), <code>gym_class</code> (zajęcia grupowe), <code>gym_member</code> (klubowicze, adres jako <code>@Embeddable</code>), dane startowe w <code>data.sql</code></li>
+      <li><b>LAB 03:</b> relacje i skończony schemat (<code>SCHEMAT.md</code>): klubowicz powiązany z kontem (<code>@OneToOne</code>), zakupy karnetów <code>member_pass</code>, zapisy na zajęcia <code>class_booking</code> ze statusem i listą rezerwową (wiele-do-wielu przez encję łączącą), listy <code>@OneToMany</code>, relacje LAZY, repozytorium <code>ClassBookingRepository</code> z zapytaniami przez relacje</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>

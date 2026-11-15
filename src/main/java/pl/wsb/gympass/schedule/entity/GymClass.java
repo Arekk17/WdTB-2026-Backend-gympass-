@@ -3,6 +3,8 @@ package pl.wsb.gympass.schedule.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "gym_class")
@@ -26,6 +28,9 @@ public class GymClass {
 
     @Column(name = "capacity", nullable = false)
     private Integer capacity;           // limit miejsc na zajęciach
+
+    @OneToMany(mappedBy = "gymClass")
+    private List<ClassBooking> bookings = new ArrayList<>();
 
     protected GymClass() {
     }
@@ -60,5 +65,9 @@ public class GymClass {
 
     public Integer getCapacity() {
         return capacity;
+    }
+
+    public List<ClassBooking> getBookings() {
+        return bookings;
     }
 }

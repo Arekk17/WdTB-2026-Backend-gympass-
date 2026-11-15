@@ -1,8 +1,13 @@
 package pl.wsb.gympass.member.entity;
 
 import jakarta.persistence.*;
+import pl.wsb.gympass.account.domain.UserAccount;
+import pl.wsb.gympass.pass.entity.MemberPass;
+import pl.wsb.gympass.schedule.entity.ClassBooking;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "gym_member")
@@ -27,15 +32,26 @@ public class GymMember {
     @Embedded
     private Address address;            // kolumny street, city, postal_code w tabeli gym_member
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_account_id")
+    private UserAccount account;        // opcjonalne: klubowicz zapisany w recepcji może nie mieć konta
+
+    @OneToMany(mappedBy = "member")
+    private List<MemberPass> passes = new ArrayList<>();
+
+    @OneToMany(mappedBy = "member")
+    private List<ClassBooking> bookings = new ArrayList<>();
+
     protected GymMember() {
     }
 
-    public GymMember(String fullName, String email, String phone, LocalDate joinedOn, Address address) {
+    public GymMember(String fullName, String email, String phone, LocalDate joinedOn, Address address, UserAccount account) {
         this.fullName = fullName;
         this.email = email;
         this.phone = phone;
         this.joinedOn = joinedOn;
         this.address = address;
+        this.account = account;
     }
 
     public Long getId() {
@@ -60,5 +76,17 @@ public class GymMember {
 
     public Address getAddress() {
         return address;
+    }
+
+    public UserAccount getAccount() {
+        return account;
+    }
+
+    public List<MemberPass> getPasses() {
+        return passes;
+    }
+
+    public List<ClassBooking> getBookings() {
+        return bookings;
     }
 }

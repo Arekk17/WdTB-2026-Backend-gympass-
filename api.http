@@ -1,0 +1,46 @@
+### LAB 05 · GymPass API (IntelliJ: zielona strzałka przy żądaniu). Najpierw uruchomcie aplikację.
+
+### Osoba 1 · cennik karnetów (lista)
+GET http://localhost:8080/api/pass-types
+
+### Osoba 1 · dodanie rodzaju karnetu → 201 + Location
+POST http://localhost:8080/api/pass-types
+Content-Type: application/json
+
+{"name": "Karnet 20 wejść", "kind": "ENTRIES", "price": 219.00, "entryLimit": 20}
+
+### Osoba 1 · błędne dane → 400
+POST http://localhost:8080/api/pass-types
+Content-Type: application/json
+
+{"name": "", "price": -5}
+
+### Osoba 1 · nazwa zajęta → 409
+POST http://localhost:8080/api/pass-types
+Content-Type: application/json
+
+{"name": "Open miesięczny", "kind": "TIME", "price": 149.00, "durationDays": 30}
+
+### Osoba 2 · jeden karnet
+GET http://localhost:8080/api/member-passes/1
+
+### Osoba 2 · brak karnetu → 404
+GET http://localhost:8080/api/member-passes/999
+
+### Osoba 2 · raport P3: przychód według rodzaju karnetu
+GET http://localhost:8080/api/member-passes/revenue
+
+### Osoba 3 · P2: klubowicze z zapisem o statusie
+GET http://localhost:8080/api/members/search?status=WAITLIST
+
+### Osoba 3 · zmiana telefonu → 200
+PATCH http://localhost:8080/api/members/2/phone
+Content-Type: application/json
+
+{"phone": "700800900"}
+
+### Osoba 3 · zły telefon → 400
+PATCH http://localhost:8080/api/members/2/phone
+Content-Type: application/json
+
+{"phone": "12"}

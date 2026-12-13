@@ -54,6 +54,11 @@ public class GymMember {
         this.account = account;
     }
 
+    // LAB 05: zmiana numeru telefonu (PATCH /api/members/{id}/phone); null usuwa numer
+    public void changePhone(String phone) {
+        this.phone = phone;
+    }
+
     public Long getId() {
         return id;
     }
